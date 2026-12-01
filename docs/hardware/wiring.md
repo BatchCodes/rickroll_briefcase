@@ -29,9 +29,9 @@ The pin numbers are the physical pin numbers on the 40-pin header. The GPIO numb
 
 | Part            | Part pin     | Pi pin | Pi signal | Required | `setup.sh` option                     |
 | --------------- | ------------ | ------ | --------- | -------- | ------------------------------------- |
-| Lid reed switch | `S`          | 11     | GPIO 17   | yes      | none                                  |
-| Lid reed switch | `-`          | 9      | GND       | yes      | none                                  |
-| Lid reed switch | `+`          | none   | none      | no       | none                                  |
+| Lid reed switch | brown        | 11     | GPIO 17   | yes      | none                                  |
+| Lid reed switch | white        | 9      | GND       | yes      | none                                  |
+| Lid reed switch | blue, black  | none   | none      | no       | none                                  |
 | Arm switch      | contact 1    | 13     | GPIO 27   | yes      | none                                  |
 | Arm switch      | contact 2    | 14     | GND       | yes      | none                                  |
 | Power switch    | contact 1    | 5      | GPIO 3    | no       | `--power-switch` or `--power-latch`   |
@@ -48,9 +48,22 @@ The controller turns on the internal pull-up resistor of each input pin. Thus a 
 
 ## Lid Reed Switch
 
-The KY-021 module has a reed switch between `S` and `-`. A magnet near the switch closes it. Put the module in the case body and the magnet in the lid, so that the magnet is near the module when the lid is closed.
+The lid sensor is an ifm MN207S safety sensor with its coded target. The sensor has two potential-free contacts, and each contact has a 10 Ω resistor in series. The contacts close when the target is less than 5 mm from the sensor, and they open again at 15 mm. Put the sensor in the case body and the target in the lid, so that the target is at the sensor when the lid is closed.
 
-Leave the `+` pin unconnected. The module has a resistor from `+` to `S`, and the internal pull-up of the Pi does the same work. If you connect `+`, connect it to 3.3 V on pin 1 or pin 17. Never connect it to 5 V.
+The sensor needs no supply. The "24 V DC" in the data sheet is the maximum rating of the contacts, not a supply voltage. The internal pull-up of the Pi holds GPIO 17 at 3.3 V, and the closed contact pulls it to GND. **Never connect 5 V or 24 V to the sensor.** A contact puts that voltage directly on GPIO 17.
+
+| M12 pin | Colour | Function  | Connect to       |
+| ------- | ------ | --------- | ---------------- |
+| 1       | brown  | contact 1 | GPIO 17 (pin 11) |
+| 2       | white  | contact 1 | GND (pin 9)      |
+| 3       | blue   | contact 2 | nothing          |
+| 4       | black  | contact 2 | nothing          |
+
+Some cable makers use other colours. Before you connect the cable, find the two contact pairs with a multimeter in continuity mode. Hold the target at the sensor: brown–white and blue–black must beep. Move the target away: nothing must beep.
+
+Contact 2 is free. Do not connect only one of its wires to a GPIO pin, because an open wire picks up mains hum, and the input then switches on and off. Leave both wires free, or connect blue to GND and black to a second GPIO pin.
+
+You can also use a KY-021 reed switch module. Connect `S` to GPIO 17 and `-` to GND. Leave `+` unconnected, because the module has a resistor from `+` to `S`.
 
 With the default wiring, the lid is closed when GPIO 17 is low. Some sensors are open when the magnet is near. For such a sensor, run `setup.sh --lid-closed-when-high`.
 

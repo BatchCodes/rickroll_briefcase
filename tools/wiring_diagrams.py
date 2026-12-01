@@ -238,11 +238,11 @@ def components() -> str:
     power_note = ["optional: --power-switch or", "--power-latch. Pi 5: latch only."]
     parts = [
         component(340, 72, 200, 72, "Power switch", power_note, POWER_SWITCH),
-        component(40, 238, 200, 84, "Lid reed switch", ["KY-021 module", "+ not connected"], LID),
-        text(232, row_y(9) + 4, "–", 12, TEXT, "end", "bold"),
-        text(232, row_y(11) + 4, "S", 12, TEXT, "end", "bold"),
+        component(40, 238, 200, 84, "Lid reed switch", ["ifm MN207S, M12 cable", "blue, black: not used"], LID),
+        text(232, row_y(9) + 4, "white", 11, TEXT, "end", "bold"),
+        text(232, row_y(11) + 4, "brown", 11, TEXT, "end", "bold"),
         component(40, 370, 200, 96, "Arm switch", ["toggle switch,", "closed = armed"], ARM),
-        component(40, 544, 200, 84, "Power latch", ["OFF inputs, optional.", "The latch circuit is", "not final yet."], LATCH, dashed=True),
+        component(40, 544, 200, 84, "Power latch", ["OFF inputs, optional.", "Fig 2 shows the full", "latch circuit."], LATCH, dashed=True),
         text(232, row_y(37) + 4, "OFF", 11, TEXT, "end", "bold"),
         text(232, row_y(39) + 4, "GND", 11, TEXT, "end", "bold"),
         (f'<rect x="360" y="634" width="160" height="86" rx="8" fill="#ffffff" '
